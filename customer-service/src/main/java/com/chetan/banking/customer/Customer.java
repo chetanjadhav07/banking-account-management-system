@@ -1,0 +1,3 @@
+package com.chetan.banking.customer;
+import jakarta.persistence.*;
+@Entity public class Customer { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(nullable=false) private String fullName; @Column(nullable=false,unique=true) private String email; protected Customer(){} public Customer(String n,String e){fullName=n;email=e;} public Long getId(){return id;} public String getFullName(){return fullName;} public String getEmail(){return email;} }

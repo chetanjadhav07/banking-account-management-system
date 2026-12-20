@@ -1,0 +1,2 @@
+package com.chetan.banking.notification;
+import org.springframework.kafka.annotation.KafkaListener;import org.springframework.stereotype.Component;import java.util.Map;@Component public class TransferListener {@KafkaListener(topics="bank.transfer.events",groupId="account-notification-group") public void onTransfer(Map<String,Object> event){System.out.println("[DEMO NOTIFICATION] Transfer "+event.get("transferId")+" status="+event.get("status")+" amount="+event.get("amount"));}}
